@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PBE 2027 Revision – Mark 1–3 &amp; 1 Peter 3–5</title>
+<meta name="description" content="Flashcard revision for the Pathfinder Bible Experience: Mark 1–3 and 1 Peter 3–5. Your progress is saved on your own device.">
+<meta name="theme-color" content="#1f4e79">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231f4e79'/%3E%3Cpath d='M30 25h40v50H30z' fill='%23ffd166'/%3E%3Cpath d='M50 25v50' stroke='%231f4e79' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <h1>PBE 2027 Revision <span>Mark 1–3 · 1 Peter 3–5</span></h1>
+    <div class="top-actions">
+      <button id="btnReport" class="btn small">📊 Report</button>
+      <button id="btnReset" class="btn small ghost">Start again</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="filters" aria-label="Choose your questions">
+    <label>Book
+      <select id="selBook"></select>
+    </label>
+    <label>Chapter
+      <select id="selChapter"></select>
+    </label>
+    <label>Show
+      <select id="selMode">
+        <option value="all">All questions</option>
+        <option value="failed">Failed only</option>
+        <option value="unattempted">Not attempted yet</option>
+      </select>
+    </label>
+    <div class="shuf">
+      <button id="btnShuffle" class="btn small toggle" aria-pressed="false">🔀 Shuffle</button>
+      <button id="btnReshuffle" class="btn small ghost" hidden title="Shuffle again">↻</button>
+    </div>
+  </section>
+
+  <div id="saveWarn" class="warn" hidden>Your browser is blocking saving, so progress will be lost when you close this page.</div>
+
+  <section class="session" id="sessionArea">
+    <div class="counter-row">
+      <div id="counter" class="counter" aria-live="polite"></div>
+      <div id="refChip" class="chip"></div>
+    </div>
+    <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+
+    <div id="empty" class="empty" hidden></div>
+
+    <div id="cardWrap">
+      <div id="card" class="card" role="button" tabindex="0" aria-label="Flashcard. Press to flip.">
+        <div class="card-inner">
+          <div class="face front" id="faceFront">
+            <div class="label">Question</div>
+            <div class="text" id="qText"></div>
+            <div id="markBadge" class="badge" hidden></div>
+            <div class="hint">Tap the card to see the answer</div>
+          </div>
+          <div class="face back" id="faceBack" aria-hidden="true">
+            <div class="label">Answer</div>
+            <div class="text" id="aText"></div>
+            <div class="qsmall" id="qSmall"></div>
+            <div class="src" id="srcText"></div>
+            <div class="hint">Tap the card to see the question again</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="marks" class="marks" hidden>
+        <p class="marks-q">How did you do?</p>
+        <div class="marks-row">
+          <button class="btn mark pass" data-mark="p"><b>✓ Passed</b><small>I knew the answer</small></button>
+          <button class="btn mark fail" data-mark="f"><b>✗ Failed</b><small>I did not know it</small></button>
+          <button class="btn mark skip" data-mark="n"><b>– Not attempted</b><small>Leave it unmarked</small></button>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button id="btnPrev" class="btn">← Previous</button>
+        <button id="btnNext" class="btn primary">Next →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p><strong>Your progress is saved in this browser, on this device only.</strong> It will not sync to other phones, tablets, computers or browsers, and clearing your browser data will erase it. No account needed.</p>
+  <p>Questions and answers are from the unofficial PBE 2027 practice tests by <a href="https://www.readyanswers.org/PathfinderBibleExperience/P27/P27.html" target="_blank" rel="noopener">Ready Answers</a>, shown exactly as written. This is an unofficial study aid.</p>
+</footer>
+
+<!-- Welcome back -->
+<dialog id="dlgWelcome">
+  <h2>Welcome back! 👋</h2>
+  <p id="welcomeText"></p>
+  <p class="small">Progress is saved on this device and browser only.</p>
+  <div class="dlg-actions">
+    <button id="btnContinue" class="btn primary">Continue</button>
+    <button id="btnStartAgain" class="btn">Start again</button>
+  </div>
+</dialog>
+
+<!-- First visit -->
+<dialog id="dlgIntro">
+  <h2>Ready to revise? 📖</h2>
+  <p>Tap a card to flip it and see the answer, then say whether you passed or failed. Leave any time and come back later – your progress is saved automatically.</p>
+  <p class="small"><strong>Saved on this device only.</strong> It won’t sync to other devices or browsers.</p>
+  <div class="dlg-actions"><button id="btnIntroOk" class="btn primary">Let’s start</button></div>
+</dialog>
+
+<!-- Confirm reset -->
+<dialog id="dlgConfirm">
+  <h2>Start again?</h2>
+  <p>This will erase all your Passed and Failed results on this device and begin a fresh session. This cannot be undone.</p>
+  <div class="dlg-actions">
+    <button id="btnConfirmYes" class="btn danger">Yes, erase and start again</button>
+    <button id="btnConfirmNo" class="btn">Cancel</button>
+  </div>
+</dialog>
+
+<!-- Report -->
+<dialog id="dlgReport" class="wide">
+  <div class="rep-head">
+    <h2>Your report</h2>
+    <button id="btnRepClose" class="btn small ghost" aria-label="Close report">✕ Close</button>
+  </div>
+  <div id="reportBody"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
