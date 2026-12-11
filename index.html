@@ -29,11 +29,12 @@
     <label>Chapter
       <select id="selChapter"></select>
     </label>
-    <label>Show
-      <select id="selMode">
+    <label>Revise
+      <select id="selMode" aria-describedby="modeHelp">
         <option value="all">All questions</option>
-        <option value="failed">Failed only</option>
-        <option value="unattempted">Not attempted yet</option>
+        <option value="failed">Failed questions</option>
+        <option value="omitted">Omitted questions</option>
+        <option value="review">All to review</option>
       </select>
     </label>
     <div class="shuf">
@@ -41,6 +42,8 @@
       <button id="btnReshuffle" class="btn small ghost" hidden title="Shuffle again">↻</button>
     </div>
   </section>
+
+  <p id="modeHelp" class="small modehelp"></p>
 
   <div id="saveWarn" class="warn" hidden>Your browser is blocking saving, so progress will be lost when you close this page.</div>
 

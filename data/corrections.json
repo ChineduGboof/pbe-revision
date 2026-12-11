@@ -1,0 +1,66 @@
+[
+ {
+  "id": "AS26-Q19",
+  "reference": "Mark 1:11",
+  "field": "question",
+  "original": "I amd well",
+  "corrected": "I am well",
+  "reason": "Typing error: \"amd\" for \"am\" (NKJV: \"in whom I am well pleased\")"
+ },
+ {
+  "id": "AS09-Q63",
+  "reference": "Mark 1:45",
+  "field": "question",
+  "original": "go his sway",
+  "corrected": "go his way",
+  "reason": "Typing error: \"sway\" for \"way\" (NKJV: \"go your way\")"
+ },
+ {
+  "id": "AS02-Q53",
+  "reference": "Mark 1:42",
+  "field": "question",
+  "original": "spoken to to the leper",
+  "corrected": "spoken to the leper",
+  "reason": "Accidentally repeated word \"to\""
+ },
+ {
+  "id": "AS30-Q40",
+  "reference": "Mark 2:4",
+  "field": "question",
+  "original": "the for men bringing",
+  "corrected": "the four men bringing",
+  "reason": "Typing error: \"for\" for \"four\" (the verse describes four men carrying the paralytic)"
+ },
+ {
+  "id": "AS30-Q40",
+  "reference": "Mark 2:4",
+  "field": "question",
+  "original": "Jesus. why?",
+  "corrected": "Jesus. Why?",
+  "reason": "Missing capital letter at the start of a sentence"
+ },
+ {
+  "id": "AS34-Q38",
+  "reference": "Mark 2:22",
+  "field": "question",
+  "original": "if new wine it is put",
+  "corrected": "if new wine is put",
+  "reason": "Accidental extra word \"it\" (NKJV: \"new wine is put into old wineskins\")"
+ },
+ {
+  "id": "AS01-Q24",
+  "reference": "1 Peter 3:2",
+  "field": "question",
+  "original": "[huspands...]",
+  "corrected": "[husbands...]",
+  "reason": "Spelling error: \"huspands\" for \"husbands\""
+ },
+ {
+  "id": "AS17-Q40",
+  "reference": "1 Peter 3:18",
+  "field": "question",
+  "original": "servants to with all fear",
+  "corrected": "servants do with all fear",
+  "reason": "Typing error: \"to\" for \"do\""
+ }
+]

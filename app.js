@@ -20,7 +20,8 @@ function matches(q){
   if(S.chapter!=='all'&&chKey(q)!==S.chapter) return false;
   var m=S.marks[q.id];
   if(S.mode==='failed'&&m!=='f') return false;
-  if(S.mode==='unattempted'&&m) return false;
+  if(S.mode==='omitted'&&m) return false;
+  if(S.mode==='review'&&m==='p') return false;
   return true;
 }
 function shuffled(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -43,11 +44,22 @@ function chapterList(){
   Q.forEach(function(q){ if(S.book!=='all'&&q.book!==S.book) return; var k=chKey(q); if(!seen[k]){seen[k]=1;out.push([k,k])} });
   return out;
 }
+var MODEHELP={all:'Every question in your chosen chapters.',failed:'Only questions you marked Failed.',omitted:'Questions you skipped or have not marked yet.',review:'Failed and omitted questions together. Everything not yet Passed.'};
+function modeCounts(){
+  var c={all:0,failed:0,omitted:0,review:0};
+  Q.forEach(function(q){
+    if(S.book!=='all'&&q.book!==S.book) return; if(S.chapter!=='all'&&chKey(q)!==S.chapter) return;
+    var m=S.marks[q.id]; c.all++; if(m==='f')c.failed++; if(!m)c.omitted++; if(m!=='p')c.review++;
+  });
+  return c;
+}
 function renderFilters(){
   var books=[]; Q.forEach(function(q){if(books.indexOf(q.book)<0)books.push(q.book)});
   fillSelect($('selBook'),[['all','All books']].concat(books.map(function(b){return [b,b]})),S.book);
   fillSelect($('selChapter'),[['all','All chapters']].concat(chapterList()),S.chapter);
-  $('selMode').value=S.mode;
+  var mc=modeCounts(), sm=$('selMode');
+  [['all','All questions'],['failed','Failed questions'],['omitted','Omitted questions'],['review','All to review']].forEach(function(o,i){sm.options[i].textContent=o[1]+' ('+mc[o[0]]+')'});
+  sm.value=S.mode; $('modeHelp').textContent=MODEHELP[S.mode];
   $('btnShuffle').setAttribute('aria-pressed',String(S.shuffle));
   $('btnShuffle').textContent=S.shuffle?'🔀 Shuffled':'🔀 Shuffle';
   $('btnReshuffle').hidden=!S.shuffle;
@@ -62,7 +74,8 @@ function render(){
     $('cardWrap').hidden=true; empty.hidden=false; $('counter').textContent='No questions'; $('refChip').textContent=''; $('barFill').style.width='0';
     var msg='There are no questions for this choice.';
     if(S.mode==='failed') msg='🎉 You have no failed questions here. Nothing to practise!';
-    if(S.mode==='unattempted') msg='You have tried every question here. Well done!';
+    if(S.mode==='omitted') msg='You have no omitted questions here. Every question has been marked!';
+    if(S.mode==='review') msg='🎉 Nothing left to review here: every question is marked Passed.';
     empty.innerHTML='<p>'+msg+'</p><button class="btn primary" id="btnAll">Show all questions</button>';
     $('btnAll').onclick=function(){S.mode='all';buildSession()};
     return;
@@ -126,7 +139,9 @@ function showReport(){
   var total=ids.length, N=total-P-F, overall=pct(P,F);
   var h='<div class="rep">';
   if(!total){h+='<p>No questions in this session yet.</p></div>';$('reportBody').innerHTML=h;openDlg('dlgReport');return}
+  var gp=0,gf=0; Q.forEach(function(q){var m=S.marks[q.id]; if(m==='p')gp++; else if(m==='f')gf++});
   h+='<p class="small">Based on the '+total+' question'+(total===1?'':'s')+' in your current session.</p>';
+  h+='<div class="note">Whole collection (all '+Q.length+' questions): '+gp+' passed, '+gf+' failed, '+(Q.length-gp-gf)+' omitted.</div>';
   h+='<h3>Overall performance</h3><div class="stats">'
    +'<div class="stat"><b>'+(P+F)+'</b><span>Attempted</span></div>'
    +'<div class="stat p"><b>'+P+'</b><span>Passed</span></div>'
@@ -151,16 +166,21 @@ function showReport(){
   if(fewCh.length){h+='<div class="note"><b>Not enough attempts yet to judge</b> (not counted as weak): '+fewCh.map(function(w){return esc(w.k)+' ('+w.a+' of '+w.t+' attempted)'}).join('; ')+'.</div>'}
   // failed list
   var failed=ids.filter(function(id){return S.marks[id]==='f'});
+  var allF=0,allO=0; Q.forEach(function(q){var m=S.marks[q.id]; if(m==='f')allF++; if(!m)allO++});
   h+='<h3>Questions to review ('+failed.length+')</h3>';
   if(!failed.length) h+='<p>No failed questions. 👏</p>';
   else{h+='<p class="small">Tap a question to go back to it and see the answer.</p><ul class="review">'+failed.map(function(id){var q=BYID[id];return '<li><button data-open="'+esc(id)+'"><span class="r">'+esc(q.ref)+'</span>'+esc(q.question)+'</button></li>'}).join('')+'</ul>'}
   h+='<div class="rep-actions">';
-  if(failed.length) h+='<button class="btn primary" id="repFailed">Practise only failed questions</button>';
+  h+='<h3 style="width:100%;margin:0">Keep revising</h3>';
+  h+='<button class="btn primary" data-mode="failed"'+(allF?'':' disabled')+'>Failed questions ('+allF+')</button>';
+  h+='<button class="btn primary" data-mode="omitted"'+(allO?'':' disabled')+'>Omitted questions ('+allO+')</button>';
+  h+='<button class="btn primary" data-mode="review"'+((allF+allO)?'':' disabled')+'>All to review ('+(allF+allO)+')</button>';
+  h+='<button class="btn" data-mode="all">All questions ('+Q.length+')</button>';
   h+='<button class="btn" id="repBack">Back to questions</button></div></div>';
   $('reportBody').innerHTML=h;
   openDlg('dlgReport');
   $('reportBody').querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){openQuestion(b.dataset.open)}});
-  if($('repFailed')) $('repFailed').onclick=function(){closeDlg('dlgReport');S.mode='failed';buildSession()};
+  document.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){closeDlg('dlgReport');S.mode=b.dataset.mode;S.book='all';S.chapter='all';buildSession()}});
   $('repBack').onclick=function(){closeDlg('dlgReport')};
 }
 function openQuestion(id){
@@ -182,7 +202,7 @@ function describe(){
   var p=0,f=0; Object.keys(S.marks).forEach(function(k){if(S.marks[k]==='p')p++; else if(S.marks[k]==='f')f++});
   var where=(S.book==='all'?'all books':S.book)+(S.chapter!=='all'?' – '+S.chapter:'');
   var t='You have marked '+(p+f)+' question'+((p+f)===1?'':'s')+' ('+p+' passed, '+f+' failed). ';
-  if(S.order.length) t+='You were on question '+(S.pos+1)+' of '+S.order.length+' ('+where+(S.mode==='failed'?', failed only':S.mode==='unattempted'?', not attempted yet':'')+(S.shuffle?', shuffled':'')+').';
+  if(S.order.length) t+='You were on question '+(S.pos+1)+' of '+S.order.length+' ('+where+(S.mode==='failed'?', failed questions':S.mode==='omitted'?', omitted questions':S.mode==='review'?', all to review':'')+(S.shuffle?', shuffled':'')+').';
   return t;
 }
 
@@ -191,6 +211,8 @@ function init(data){
   Q=data.questions; Q.forEach(function(q){BYID[q.id]=q});
   var saved=load(), fresh=!saved;
   S=saved||defaults();
+  if(S.mode==='unattempted') S.mode='omitted';
+  if(['all','failed','omitted','review'].indexOf(S.mode)<0) S.mode='all';
   Object.keys(S.marks).forEach(function(k){if(!BYID[k]||(S.marks[k]!=='p'&&S.marks[k]!=='f'))delete S.marks[k]});
   var chOK=S.chapter==='all'||Q.some(function(q){return chKey(q)===S.chapter});
   if(!chOK) S.chapter='all';

@@ -1,4 +1,6 @@
-# Entries flagged for review (wording left exactly as in the PowerPoints)
+# Entries flagged for review
+
+**Update:** seven of the eight typo entries below were corrected on the website (see `corrections.md`). "Cananite" (Mark 3:18) is the NKJV spelling and was kept. The original wording is preserved in `questions.original.json`.
 
 Nothing below was corrected. Each entry is kept verbatim; they are listed so the owner can decide.
 

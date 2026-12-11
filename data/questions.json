@@ -13,7 +13,7 @@
    "1 Peter 4": 62,
    "1 Peter 5": 43
   },
-  "note": "Question and answer wording is the English text exactly as on the slides; only trailing spaces were removed."
+  "note": "Question and answer wording is the English text as on the slides. Obvious typing errors listed in data/corrections.json were corrected; the untouched extraction is in data/questions.original.json."
  },
  "questions": [
   {
@@ -742,7 +742,7 @@
    "chapter": 1,
    "verse": 11,
    "ref": "Mark 1:11",
-   "question": "According to Mark 1:11, when the Spirit descended upon Jesus like a dove, a voice from heaven said what in addition to saying ,\"in whom I amd well pleased.\"?",
+   "question": "According to Mark 1:11, when the Spirit descended upon Jesus like a dove, a voice from heaven said what in addition to saying ,\"in whom I am well pleased.\"?",
    "answer": "“You are My beloved Son,",
    "source": {
     "set": "AllStudents",
@@ -2596,7 +2596,7 @@
    "chapter": 1,
    "verse": 42,
    "ref": "Mark 1:42",
-   "question": "According to Mark 1:42, what happened as soon as Jesus had spoken to to the leper? (2 points)",
+   "question": "According to Mark 1:42, what happened as soon as Jesus had spoken to the leper? (2 points)",
    "answer": "immediately the leprosy left him, and he was cleansed.",
    "source": {
     "set": "AllStudents",
@@ -2758,7 +2758,7 @@
    "chapter": 1,
    "verse": 45,
    "ref": "Mark 1:45",
-   "question": "According to Mark 1:45, when Jesus told the leper to say nothing to anyone; but to go his sway, what was the first thing he did?",
+   "question": "According to Mark 1:45, when Jesus told the leper to say nothing to anyone; but to go his way, what was the first thing he did?",
    "answer": "However, he went out",
    "source": {
     "set": "AllStudents",
@@ -3064,7 +3064,7 @@
    "chapter": 2,
    "verse": 4,
    "ref": "Mark 2:4",
-   "question": "According to Mark 2:4, the for men bringing a paralytic could not come near Jesus. why?",
+   "question": "According to Mark 2:4, the four men bringing a paralytic could not come near Jesus. Why?",
    "answer": "because of the crowd,",
    "source": {
     "set": "AllStudents",
@@ -4162,7 +4162,7 @@
    "chapter": 2,
    "verse": 22,
    "ref": "Mark 2:22",
-   "question": "According to Mark 2:22, what will happen if new wine it is put into old wineskins? (2 points)",
+   "question": "According to Mark 2:22, what will happen if new wine is put into old wineskins? (2 points)",
    "answer": "the wine is spilled, and the wineskins are ruined.",
    "source": {
     "set": "AllStudents",
@@ -6484,7 +6484,7 @@
    "chapter": 3,
    "verse": 2,
    "ref": "1 Peter 3:2",
-   "question": "According to 1Peter chapter 3 verse 2, [huspands...] may be won by the conduct of their wives, when they observe [what].",
+   "question": "According to 1Peter chapter 3 verse 2, [husbands...] may be won by the conduct of their wives, when they observe [what].",
    "answer": "when they observe [your chaste conduct accompanied by fear].",
    "source": {
     "set": "AllStudents",
@@ -7348,7 +7348,7 @@
    "chapter": 3,
    "verse": 18,
    "ref": "1 Peter 3:18",
-   "question": "According to 1Peter 3:18, what should servants to with all fear?",
+   "question": "According to 1Peter 3:18, what should servants do with all fear?",
    "answer": "Servants, be submissive to your masters with all fear,",
    "source": {
     "set": "AllStudents",
